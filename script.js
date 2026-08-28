@@ -5,25 +5,64 @@ const cartClose = document.querySelector("#cart-close");
 cartIcon.addEventListener("click", () => cart.classList.add("active"));
 cartClose.addEventListener("click", () => cart.classList.remove("active"));
 
+const stylePopup = document.querySelector("#style-popup");
+const dialogAddCart = document.querySelector("#dialog-add-cart");
+let selectedProduct = null;
+
 const addCartButtons=document.querySelectorAll(".full-addcart");
 addCartButtons.forEach(button=> {
   button.addEventListener("click", event => {
-    const productBox=event.target.closest(".product");
-    addToCart(productBox);
+    selectedProduct = event.target.closest(".product");
+
+    stylePopup.showModal();
   });
+});
+
+dialogAddCart.addEventListener("click", event => {
+  event.preventDefault();
+
+  const selectedColor = document.querySelector(
+    'input[name="color"]:checked'
+  );
+
+  const selectedTexture = document.querySelector(
+    'input[name="texture"]:checked'
+  );
+
+  if (!selectedColor) {
+    alert("Please select a color.");
+    return;
+  }
+
+  if (!selectedTexture) {
+    alert("Please select a texture.");
+    return;
+  }
+
+  addToCart(selectedProduct, selectedColor.value, selectedTexture.value);
+
+  stylePopup.close();
 });
 
 const cartContent = document.querySelector(".cart-content");
 
-const addToCart = productBox => {
+const addToCart = (productBox,color,texture) => {
   const productImgSrc = productBox.querySelector("img").src;
   const productTitle = productBox.querySelector(".product-titles").textContent;
   const productPrice = productBox.querySelector(".price").textContent;
 
-  const cartItems = cartContent.querySelectorAll(".cart-product-title");
+  const cartItems = cartContent.querySelectorAll(".cart-box");
   for (let item of cartItems) {
-    if (item.textContent === productTitle) {
-      alert("This item is already in the cart. To buy multiple, increase quantity in your cart.");
+      const itemTitle = item.querySelector(".cart-product-title").textContent;
+      const itemColor = item.querySelector(".cart-color").textContent;
+      const itemTexture = item.querySelector(".cart-texture").textContent;
+
+    if (
+      itemTitle === productTitle &&
+      itemColor === `Color: ${color}` &&
+      itemTexture === `${texture}`
+    ) {
+      alert("This item with this color and texture is already in the cart. To buy multiple, increase quantity in your cart.");
       return;
     }
   }
@@ -34,6 +73,8 @@ const addToCart = productBox => {
   <img src="${productImgSrc}" class="cart-img">
         <div class="cart-detail">
           <h2 class="cart-product-title">${productTitle}</h2>
+          <span class="cart-color">Color: ${color}</span>
+          <span class="cart-texture">${texture}</span>
           <span class="cart-price">${productPrice}</span>
           <div class="cart-quantity">
             <button id="decrement">-</button>

@@ -2,7 +2,7 @@
 <html>
   <head>
     
-    <title>YOUR NAME HERE</title>
+    <title>Camel 3D Shop</title>
     <meta charset="utf-8" />
 	  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 	  <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,7 +11,7 @@
 	  <link rel="stylesheet" href="style.css">
 
 	  <!-- link the webpage's JavaScript file -->
-	  <script src="script.js" defer></script>
+	  <!-- <script src="script.js" defer></script> -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@
           </div>
         </li>
         <li>
-          <a href="login.html"> <i class="fa-solid fa-user"></i></a>
+          <a href="login.html" id="user-icon"> <i class="fa-solid fa-user"></i></a>
         </li>
     
     </nav>
@@ -86,26 +86,61 @@
         <h2>Custom Puzzle</h2>
         <div class="puzzle-info">
           <div class="puzzle-gallery">
-          <button class="slider-btn left-btn">&#10094;</button>
+          <button class="slider-btn left-puzzle-btn">&#10094;</button>
           <img class="puzzle-image" src="butterfly-puzzle.png">
-          <button class="slider-btn right-btn">&#10095;</button>
+          <button class="slider-btn right-puzzle-btn">&#10095;</button>
           </div>
+          <div>
         <p>Upload any image and let it be turned into a puzzle. Browse through examples on the left.</p>
+        <h3 class="white">Approximate size: 8' x 8' in</h3>
+        <h3 class="white">$20.00</h3>
+        <h3 class="puzzle-try-it">Try it</h3>
+        </div>
       </div>
     </div>
       <div class="organizer">
         <h2>Custom Organizer</h2>
         <div class="organizer-info">
           <div class="organizer-gallery">
-          <button class="slider-btn left-btn">&#10094;</button>
+          <button class="slider-btn left-organizer-btn">&#10094;</button>
           <img class="organizer-image" src="organizer.png">
-          <button class="slider-btn right-btn">&#10095;</button>
+          <button class="slider-btn right-organizer-btn">&#10095;</button>
           </div>
-        <p>Describe what kind of organizer you want with custom measurements. If helpful, draw a layout. Browse through photos on left for example.</p>
+          <div>
+        <p>Please draw a layout for an organizer you'd like with measurements. Browse through photos on left for example.</p>
+         <h3 class="white">$20.00</h3>
+        <h3 class="organizer-try-it">Try it</h3>
+        </div>
       </div>
     </div>
   </div>
 
+  <dialog id="puzzle-popup">
+    <i class="ri-close-large-line" id="puzzle-close"></i>
+    <form method="dialog">
+      <div class="upload-stuff1">
+        <h3>Upload an image you'd like to turn into a puzzle.</h3>
+        <input type="file" id="real-file" hidden="hidden"/>
+        <button type="button" id="file-button">Choose an image</button>
+        <span id="file-text">No image chosen, yet.</span> 
+      </div>
+      <button type=button id="puzzle-addcart">Add to cart</button>
+    </form>
+  </dialog>
+
+  <dialog id="organizer-popup">
+    <i class="ri-close-large-line" id="organizer-close"></i>
+    <form method="dialog">
+      <div class="upload-stuff2">
+        <h3>Upload image of a layout for your organizer.</h3>
+        <p>Please make sure your image includes measurements!</p>
+        <input type="file" id="real-file" hidden="hidden"/>
+        <button type="button" id="file-button2">Choose an image</button>
+        <span id="file-text2">No image chosen, yet.</span> 
+      </div>
+      <button type=button id="organizer-addcart">Add to cart</button>
+    </form>
+  </dialog>
 
 <footer>
   <div class="socials">
@@ -113,6 +148,6 @@
    <a href="https://www.tiktok.com/@camel3d"><i class="fa-brands fa-tiktok"></i></a>
   </div>
 </footer>  
-    
+    	  <script src="script.js" defer></script>
   </body>
 </html>
